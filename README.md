@@ -39,6 +39,11 @@ En **Tools**, prueba:
    «The Witcher 3: Wild Hunt».
 3. `filtrar_juegos`: escribe `Steam` en `plataforma` y `RPG` en `genero`.
    Puedes añadir `pendiente` en `estado` para combinar los tres filtros.
+4. `resumir_biblioteca`: muestra el número de juegos por estado y por
+   plataforma y estado, junto con el total de juegos y horas jugadas.
+
+En el resumen, un juego presente en varias plataformas cuenta una vez en cada
+una, pero sus horas solo se suman una vez al total.
 
 Los filtros de plataforma, género y título ignoran mayúsculas y tildes. Las
 coincidencias de plataforma y género son exactas; la búsqueda de título admite
@@ -63,6 +68,9 @@ En un chat de agente, prueba:
 
 > Usa el MCP biblioteca_juegos para buscar en mi catálogo juegos RPG pendientes
 > que tenga en Steam. Dime el título, las plataformas y las horas jugadas.
+
+También puedes pedir: «Usa `resumir_biblioteca` para decirme en qué plataforma
+tengo más juegos pendientes y cuántas horas llevo jugadas en total».
 
 Aprueba la llamada si se solicita y despliega el resultado para confirmar que
 se ha usado el MCP. Los modelos gratuitos pueden tener límites de uso; las

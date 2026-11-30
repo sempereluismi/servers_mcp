@@ -1,7 +1,7 @@
 import json
 import unicodedata
 from pathlib import Path
-from typing import Literal
+from typing import Literal, TypedDict
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
@@ -17,6 +17,13 @@ class Juego(BaseModel):
     generos: list[str] = Field(min_length=1)
     estado: Literal["pendiente", "jugando", "completado"]
     horas_jugadas: float = Field(ge=0)
+
+
+class ResumenBiblioteca(TypedDict):
+    total_juegos: int
+    horas_jugadas: float
+    por_estado: dict[str, int]
+    por_plataforma: dict[str, dict[str, int]]
 
 
 def cargar_juegos() -> list[Juego]:
@@ -91,6 +98,35 @@ def filtrar_juegos(
         )
         and (estado is None or juego.estado == estado)
     ]
+
+
+@mcp.tool()
+def resumir_biblioteca() -> ResumenBiblioteca:
+    """Resume juegos por plataforma y estado, y suma sus horas jugadas."""
+    juegos = cargar_juegos()
+    por_estado = {"pendiente": 0, "jugando": 0, "completado": 0}
+    por_plataforma: dict[str, dict[str, int]] = {}
+    nombres_plataformas: dict[str, str] = {}
+
+    for juego in juegos:
+        por_estado[juego.estado] += 1
+        plataformas_juego = set()
+        for plataforma in juego.plataformas:
+            clave = normalizar(plataforma)
+            if clave in plataformas_juego:
+                continue
+            plataformas_juego.add(clave)
+            nombre = nombres_plataformas.setdefault(clave, plataforma.strip())
+            if nombre not in por_plataforma:
+                por_plataforma[nombre] = {"pendiente": 0, "jugando": 0, "completado": 0}
+            por_plataforma[nombre][juego.estado] += 1
+
+    return {
+        "total_juegos": len(juegos),
+        "horas_jugadas": sum(juego.horas_jugadas for juego in juegos),
+        "por_estado": por_estado,
+        "por_plataforma": por_plataforma,
+    }
 
 
 if __name__ == "__main__":
