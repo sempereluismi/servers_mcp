@@ -1,0 +1,72 @@
+[
+  {
+    "nombre": "Tortilla de patatas",
+    "ingredientes": ["patata", "huevo", "cebolla", "aceite"],
+    "pasos": ["Corta y cocina la patata y la cebolla.", "Mezcla con el huevo batido y cuaja la tortilla."]
+  },
+  {
+    "nombre": "Ensalada de tomate",
+    "ingredientes": ["tomate", "lechuga", "cebolla", "aceite"],
+    "pasos": ["Lava y corta las verduras.", "Mezcla y aliña con aceite."]
+  },
+  {
+    "nombre": "Pasta con tomate",
+    "ingredientes": ["pasta", "tomate", "ajo", "aceite"],
+    "pasos": ["Cuece la pasta.", "Cocina el ajo y el tomate y mézclalos con la pasta."]
+  },
+  {
+    "nombre": "Arroz con verduras",
+    "ingredientes": ["arroz", "zanahoria", "cebolla", "aceite"],
+    "pasos": ["Cuece el arroz.", "Cocina las verduras y mézclalas con el arroz."]
+  },
+  {
+    "nombre": "Crema de calabacín",
+    "ingredientes": ["calabacín", "patata", "cebolla", "aceite"],
+    "pasos": ["Corta y cocina las verduras en agua hasta que estén tiernas.", "Tritura y añade aceite."]
+  },
+  {
+    "nombre": "Tostada de aguacate y tomate",
+    "ingredientes": ["pan", "aguacate", "tomate", "aceite"],
+    "pasos": ["Tuesta el pan y corta el tomate.", "Tritura el aguacate y sírvelo sobre el pan con el tomate y el aceite."]
+  },
+  {
+    "nombre": "Garbanzos con espinacas",
+    "ingredientes": ["garbanzos cocidos", "espinacas", "ajo", "aceite"],
+    "pasos": ["Cocina el ajo y las espinacas con aceite.", "Añade los garbanzos cocidos y calienta todo."]
+  },
+  {
+    "nombre": "Revuelto de champiñones",
+    "ingredientes": ["champiñón", "huevo", "ajo", "aceite"],
+    "pasos": ["Limpia y cocina los champiñones con el ajo.", "Añade el huevo batido y remueve hasta que esté cuajado."]
+  },
+  {
+    "nombre": "Lentejas con verduras",
+    "ingredientes": ["lentejas", "zanahoria", "cebolla", "pimiento", "aceite"],
+    "pasos": ["Lava las lentejas y corta las verduras.", "Cuece las lentejas con las verduras hasta que estén tiernas y añade aceite."]
+  },
+  {
+    "nombre": "Ensalada de garbanzos",
+    "ingredientes": ["garbanzos cocidos", "tomate", "pepino", "cebolla", "aceite"],
+    "pasos": ["Enjuaga los garbanzos cocidos y corta las verduras.", "Mezcla todo y aliña con aceite."]
+  },
+  {
+    "nombre": "Arroz con huevo",
+    "ingredientes": ["arroz", "huevo", "tomate", "aceite"],
+    "pasos": ["Cuece el arroz y cocina el tomate.", "Cocina el huevo hasta que esté cuajado y sirve junto al arroz y el tomate."]
+  },
+  {
+    "nombre": "Yogur con plátano y avena",
+    "ingredientes": ["yogur", "plátano", "avena"],
+    "pasos": ["Pela y corta el plátano.", "Sirve el yogur con el plátano y la avena."]
+  },
+  {
+    "nombre": "Patatas al horno",
+    "ingredientes": ["patata", "ajo", "aceite", "romero"],
+    "pasos": ["Lava y corta las patatas y el ajo.", "Mezcla con aceite y romero y hornea hasta que las patatas estén tiernas."]
+  },
+  {
+    "nombre": "Cuscús con verduras",
+    "ingredientes": ["cuscús", "calabacín", "zanahoria", "cebolla", "aceite"],
+    "pasos": ["Prepara el cuscús según las instrucciones del envase.", "Cocina las verduras cortadas con aceite y mézclalas con el cuscús."]
+  }
+]

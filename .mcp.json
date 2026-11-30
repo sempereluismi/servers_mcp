@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "recetas": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "--directory",
+        ".",
+        "run",
+        "python",
+        "servidor_recetas.py"
+      ],
+      "tools": ["*"]
+    }
+  }
+}
