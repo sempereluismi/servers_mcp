@@ -1,15 +1,16 @@
-# Recetario MCP
+# Biblioteca personal de juegos MCP
 
-Servidor MCP local de solo lectura para explorar y sugerir recetas. MCP
-Inspector permite probarlo sin un LLM; VS Code con Copilot permite usarlo
-desde un chat. El cliente inicia el servidor y se comunica con él por stdio.
+Servidor MCP local de solo lectura que simula una biblioteca personal de
+videojuegos repartidos entre tiendas y plataformas. Los datos son ficticios,
+están en `juegos.json` y no requieren cuentas, APIs ni acceso a Internet. El
+cliente inicia el servidor localmente y se comunica con él por stdio.
 
 ## Preparación
 
 Necesitas [uv](https://docs.astral.sh/uv/getting-started/installation/),
-Python 3.13 o superior y, para Inspector, Node.js y npm compatibles con la
-[versión actual de Inspector](https://modelcontextprotocol.io/docs/tools/inspector).
-Desde la carpeta del proyecto:
+Python 3.13 o superior y, para MCP Inspector, Node.js y npm compatibles con la
+[versión actual del Inspector](https://modelcontextprotocol.io/docs/tools/inspector).
+Abre esta carpeta en VS Code y ejecuta en la terminal integrada:
 
 ```bash
 uv --version
@@ -18,81 +19,70 @@ uv run python --version
 ```
 
 La última línea debe mostrar Python 3.13 o superior. `uv sync` crea `.venv`
-e instala las dependencias; no es necesario activar el entorno. La primera
-instalación puede necesitar conexión a internet.
+e instala las dependencias; no es necesario activar el entorno.
 
-Los datos están en `recetas.json`: cada receta tiene nombre, ingredientes y
-pasos. Se leen de nuevo en cada llamada, por lo que puedes editar el archivo
-sin reiniciar el servidor. Son datos de ejemplo, no recomendaciones médicas ni
-indicaciones de seguridad alimentaria.
-
-## Probar con Inspector
+## Probar con MCP Inspector
 
 Desde esta carpeta ejecuta:
 
 ```bash
-npx @modelcontextprotocol/inspector uv run python servidor_recetas.py
+npx @modelcontextprotocol/inspector uv run python servidor_juegos.py
 ```
 
-La primera vez `npx` puede solicitar confirmación para descargar Inspector.
 Deja la terminal abierta y abre la URL completa que muestra, incluido el token;
-no la compartas. En **Servers**, conecta el servidor si es necesario. Abre
-**Tools** y prueba:
+no la compartas. En **Servers**, conecta `Biblioteca de juegos` si hace falta.
+En **Tools**, prueba:
 
-1. `listar_recetas`: pulsa **Execute Tool** para ver nombres, ingredientes y
-   pasos.
-2. `buscar_por_ingrediente`: escribe `tomate` en `ingrediente` y ejecuta la
-   herramienta. Entre los resultados aparecen «Ensalada de tomate» y «Pasta
-   con tomate».
-3. `sugerir_recetas`: introduce en `ingredientes` la lista
-   `["patata", "huevo", "cebolla", "aceite"]` y ejecuta la herramienta.
-   La tortilla aparece con `se_puede_preparar: true` y sin ingredientes
-   faltantes; otras recetas indican lo que falta.
+1. `listar_juegos`: pulsa **Execute Tool** para ver el catálogo con plataformas,
+   géneros, estado y horas jugadas.
+2. `buscar_juegos`: escribe `witcher` en `titulo`; debe aparecer
+   «The Witcher 3: Wild Hunt».
+3. `filtrar_juegos`: escribe `Steam` en `plataforma` y `RPG` en `genero`.
+   Puedes añadir `pendiente` en `estado` para combinar los tres filtros.
 
-Los nombres se comparan completos, sin distinguir mayúsculas ni tildes; no se
-infieren sinónimos ni plurales. Las sugerencias solo incluyen recetas con al
-menos un ingrediente disponible y se ordenan por cantidad de ingredientes
-faltantes. Una búsqueda sin coincidencias devuelve una lista vacía. Una lista
-de ingredientes vacía o con nombres vacíos produce un error.
+Los filtros de plataforma, género y título ignoran mayúsculas y tildes. Las
+coincidencias de plataforma y género son exactas; la búsqueda de título admite
+texto parcial. Cuando se combinan filtros, todos deben coincidir. Las
+plataformas son datos informativos del catálogo ficticio: no hay conexión con
+Steam, Epic, PlayStation, Xbox, Nintendo ni GOG, y no se consulta ni modifica
+ninguna cuenta real.
 
 En **Protocol** puedes mostrar el intercambio MCP. Para terminar, pulsa
-`Ctrl+C` en la terminal. Si modificas código de las herramientas, reinicia y
-vuelve a conectar el servidor.
+`Ctrl+C` en la terminal. Los cambios en `juegos.json` se leen en la siguiente
+llamada; si modificas el código, reinicia y vuelve a conectar el servidor.
 
 ## Usar con Copilot en VS Code
 
-Abre esta carpeta en VS Code, ejecuta `uv sync` y selecciona Copilot como
-destino de la sesión. `.mcp.json` registra el servidor `recetas`; comprueba
-su disponibilidad en **Chat: Open Customizations > MCP Servers** y acepta la
-solicitud de confianza. Si no arranca, cambia el argumento `--directory` de
-`.` a la ruta absoluta de esta carpeta y comprueba que VS Code encuentra `uv`.
+Abre esta carpeta en VS Code y ejecuta `uv sync`. El archivo `.mcp.json`
+registra el servidor `biblioteca_juegos`. Comprueba que aparezca en
+**Chat: Open Customizations > MCP Servers** y acepta la solicitud de confianza
+si aparece. Si no arranca, cambia el argumento `--directory` de `.` a la ruta
+absoluta de esta carpeta y comprueba que VS Code encuentra `uv`.
 
 En un chat de agente, prueba:
 
-> Usa la herramienta `sugerir_recetas` del MCP recetas. Tengo patata, huevo,
-> cebolla y aceite. Dime qué puedo cocinar y qué ingredientes me faltan.
+> Usa el MCP biblioteca_juegos para buscar en mi catálogo juegos RPG pendientes
+> que tenga en Steam. Dime el título, las plataformas y las horas jugadas.
 
-Aprueba la llamada si se solicita y despliega su resultado para confirmar que
-se ha usado el MCP. Copilot Free tiene límites de uso; las políticas de la
-organización pueden restringir los servidores MCP. Los resultados enviados al
-chat pueden llegar al proveedor del modelo.
+Aprueba la llamada si se solicita y despliega el resultado para confirmar que
+se ha usado el MCP. Los modelos gratuitos pueden tener límites de uso; las
+políticas de la organización pueden restringir servidores MCP. El contenido
+consultado se envía al proveedor del modelo. Usa solo datos ficticios para la
+demostración.
 
-## Si algo falla
+## Datos del catálogo
 
-- **El servidor no arranca:** comprueba `uv --version`, `uv run python
-  --version` y `uv sync`. En VS Code, si no encuentra `uv`, usa su ruta
-  absoluta como `command` en `.mcp.json`.
-- **Inspector no abre o no conecta:** comprueba la versión de Node.js y usa la
-  URL completa que aparece en la terminal. Revisa **Console** para los errores
-  del servidor.
-- **No aparece en VS Code:** comprueba que abriste la carpeta correcta y que
-  Copilot permite MCP en tu cuenta y organización. Consulta
-  [cómo gestionar servidores MCP](https://code.visualstudio.com/docs/agents/run/manage-mcp-servers).
-- **La herramienta devuelve un error:** revisa que `recetas.json` exista y
-  contenga JSON válido con los campos necesarios.
+Cada juego de `juegos.json` tiene:
 
-El servidor usa stdout para el protocolo MCP. Al modificarlo, no uses `print`
-para mensajes de diagnóstico: usa `logging`, que escribe en stderr.
+- `titulo`: nombre del juego.
+- `plataformas`: una o más tiendas o plataformas.
+- `generos`: géneros asociados.
+- `estado`: `pendiente`, `jugando` o `completado`.
+- `horas_jugadas`: horas de juego simuladas.
+
+Puedes editar el JSON para personalizar la biblioteca. Los cambios se reflejan
+sin reiniciar el servidor, siempre que el JSON siga siendo válido y cada juego
+incluya esos campos con valores compatibles.
 
 ## Pruebas automatizadas
 

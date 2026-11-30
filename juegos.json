@@ -1,0 +1,86 @@
+[
+  {
+    "titulo": "Hollow Knight",
+    "plataformas": ["Steam", "Nintendo Switch"],
+    "generos": ["metroidvania", "acción"],
+    "estado": "completado",
+    "horas_jugadas": 42
+  },
+  {
+    "titulo": "Hades",
+    "plataformas": ["Steam", "Epic Games"],
+    "generos": ["roguelike", "acción"],
+    "estado": "jugando",
+    "horas_jugadas": 18.5
+  },
+  {
+    "titulo": "Stardew Valley",
+    "plataformas": ["Steam", "Nintendo Switch"],
+    "generos": ["simulación", "RPG"],
+    "estado": "jugando",
+    "horas_jugadas": 76
+  },
+  {
+    "titulo": "Celeste",
+    "plataformas": ["Steam", "PlayStation 5"],
+    "generos": ["plataformas", "aventura"],
+    "estado": "completado",
+    "horas_jugadas": 21
+  },
+  {
+    "titulo": "Baldur's Gate 3",
+    "plataformas": ["Steam", "PlayStation 5"],
+    "generos": ["RPG", "aventura"],
+    "estado": "pendiente",
+    "horas_jugadas": 0
+  },
+  {
+    "titulo": "Forza Horizon 5",
+    "plataformas": ["Steam", "Xbox Series X"],
+    "generos": ["carreras", "deportes"],
+    "estado": "jugando",
+    "horas_jugadas": 32
+  },
+  {
+    "titulo": "The Legend of Zelda: Breath of the Wild",
+    "plataformas": ["Nintendo Switch"],
+    "generos": ["aventura", "acción"],
+    "estado": "completado",
+    "horas_jugadas": 95
+  },
+  {
+    "titulo": "Cyberpunk 2077",
+    "plataformas": ["Steam", "GOG"],
+    "generos": ["RPG", "acción"],
+    "estado": "pendiente",
+    "horas_jugadas": 0
+  },
+  {
+    "titulo": "Portal 2",
+    "plataformas": ["Steam"],
+    "generos": ["puzles", "aventura"],
+    "estado": "completado",
+    "horas_jugadas": 14
+  },
+  {
+    "titulo": "Sea of Thieves",
+    "plataformas": ["Xbox Series X", "Steam"],
+    "generos": ["aventura", "acción"],
+    "estado": "pendiente",
+    "horas_jugadas": 0
+  },
+  {
+    "titulo": "The Witcher 3: Wild Hunt",
+    "plataformas": ["GOG", "Steam"],
+    "generos": ["RPG", "aventura"],
+    "estado": "jugando",
+    "horas_jugadas": 53
+  },
+  {
+    "titulo": "It Takes Two",
+    "plataformas": ["EA app", "PlayStation 5"],
+    "generos": ["cooperativo", "aventura"],
+    "estado": "pendiente",
+    "horas_jugadas": 0
+  }
+]

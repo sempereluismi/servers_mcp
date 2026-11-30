@@ -1,7 +1,7 @@
 [project]
-name = "recetas-mcp"
+name = "biblioteca-juegos-mcp"
 version = "0.1.0"
-description = "Servidor MCP de recetas para una exposición"
+description = "Biblioteca personal de juegos MCP para una exposición"
 requires-python = ">=3.13"
 dependencies = [
     "mcp>=2.3,<3",
